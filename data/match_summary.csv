@@ -1,0 +1,21 @@
+﻿match_id,match_date,home_team,away_team,total_events,total_pass_events,pass_without_passer_or_recipient,pass_with_recipient,successful_passes
+15946,2018-08-18,Barcelona,Deportivo Alavés,3762,917,51,866,820
+15956,2018-08-25,Real Valladolid,Barcelona,3342,628,71,557,525
+15973,2018-09-02,Barcelona,Huesca,3440,701,28,673,636
+15978,2018-09-15,Real Sociedad,Barcelona,3905,783,55,728,681
+15986,2018-09-23,Barcelona,Girona,3910,765,34,731,696
+15998,2018-09-26,Leganés,Barcelona,3947,855,41,814,758
+16010,2018-09-29,Barcelona,Athletic Club,3591,692,35,657,587
+16023,2018-10-07,Valencia,Barcelona,4541,1035,66,969,935
+16029,2018-10-20,Barcelona,Sevilla,3542,520,18,502,448
+16056,2018-11-11,Barcelona,Real Betis,3388,537,49,488,452
+16073,2018-11-24,Atlético Madrid,Barcelona,4096,758,12,746,680
+16079,2018-12-02,Barcelona,Villarreal,3916,721,23,698,645
+16086,2018-12-08,Espanyol,Barcelona,3908,617,14,603,535
+16095,2018-12-16,Levante UD,Barcelona,3376,556,58,498,492
+16109,2018-12-22,Barcelona,Celta Vigo,3818,584,40,544,504
+16120,2019-01-06,Getafe,Barcelona,3668,765,15,750,693
+16131,2019-01-13,Barcelona,Eibar,3791,654,24,630,551
+16136,2019-01-20,Barcelona,Leganés,3877,831,39,792,723
+16149,2019-01-27,Girona,Barcelona,3668,675,40,635,583
+16157,2019-02-02,Barcelona,Valencia,4465,807,5,802,721

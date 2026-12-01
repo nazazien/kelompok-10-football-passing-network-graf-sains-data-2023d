@@ -1,0 +1,122 @@
+[
+    {
+        "match_id": 15946,
+        "match_date": "2018-08-18",
+        "home_team": "Barcelona",
+        "away_team": "Deportivo Alavés"
+    },
+    {
+        "match_id": 15956,
+        "match_date": "2018-08-25",
+        "home_team": "Real Valladolid",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 15973,
+        "match_date": "2018-09-02",
+        "home_team": "Barcelona",
+        "away_team": "Huesca"
+    },
+    {
+        "match_id": 15978,
+        "match_date": "2018-09-15",
+        "home_team": "Real Sociedad",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 15986,
+        "match_date": "2018-09-23",
+        "home_team": "Barcelona",
+        "away_team": "Girona"
+    },
+    {
+        "match_id": 15998,
+        "match_date": "2018-09-26",
+        "home_team": "Leganés",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 16010,
+        "match_date": "2018-09-29",
+        "home_team": "Barcelona",
+        "away_team": "Athletic Club"
+    },
+    {
+        "match_id": 16023,
+        "match_date": "2018-10-07",
+        "home_team": "Valencia",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 16029,
+        "match_date": "2018-10-20",
+        "home_team": "Barcelona",
+        "away_team": "Sevilla"
+    },
+    {
+        "match_id": 16056,
+        "match_date": "2018-11-11",
+        "home_team": "Barcelona",
+        "away_team": "Real Betis"
+    },
+    {
+        "match_id": 16073,
+        "match_date": "2018-11-24",
+        "home_team": "Atlético Madrid",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 16079,
+        "match_date": "2018-12-02",
+        "home_team": "Barcelona",
+        "away_team": "Villarreal"
+    },
+    {
+        "match_id": 16086,
+        "match_date": "2018-12-08",
+        "home_team": "Espanyol",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 16095,
+        "match_date": "2018-12-16",
+        "home_team": "Levante UD",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 16109,
+        "match_date": "2018-12-22",
+        "home_team": "Barcelona",
+        "away_team": "Celta Vigo"
+    },
+    {
+        "match_id": 16120,
+        "match_date": "2019-01-06",
+        "home_team": "Getafe",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 16131,
+        "match_date": "2019-01-13",
+        "home_team": "Barcelona",
+        "away_team": "Eibar"
+    },
+    {
+        "match_id": 16136,
+        "match_date": "2019-01-20",
+        "home_team": "Barcelona",
+        "away_team": "Leganés"
+    },
+    {
+        "match_id": 16149,
+        "match_date": "2019-01-27",
+        "home_team": "Girona",
+        "away_team": "Barcelona"
+    },
+    {
+        "match_id": 16157,
+        "match_date": "2019-02-02",
+        "home_team": "Barcelona",
+        "away_team": "Valencia"
+    }
+]

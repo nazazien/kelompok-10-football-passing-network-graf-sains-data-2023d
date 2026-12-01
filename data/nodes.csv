@@ -1,37 +1,29 @@
 ﻿player_id,player_name,team_id,team_name,jersey_number,positions
-3109,Malcom Filipe Silva de Oliveira,217,Barcelona,14,
-3501,Philippe Coutinho Correia,217,Barcelona,7,"Left Center Midfield, Right Back, Left Wing"
-5203,Sergio Busquets i Burgos,217,Barcelona,5,"Right Defensive Midfield, Center Defensive Midfield"
-5211,Jordi Alba Ramos,217,Barcelona,18,Left Back
-5213,Gerard Piqué Bernabéu,217,Barcelona,3,Right Center Back
-5246,Luis Alberto Suárez Díaz,217,Barcelona,9,"Right Center Forward, Center Forward"
-5470,Ivan Rakitić,217,Barcelona,4,"Left Defensive Midfield, Right Center Midfield, Center Defensive Midfield"
-5477,Ousmane Dembélé,217,Barcelona,11,"Left Midfield, Left Wing"
-5492,Samuel Yves Umtiti,217,Barcelona,23,Left Center Back
-5503,Lionel Andrés Messi Cuccittini,217,Barcelona,10,"Left Center Forward, Right Wing"
+3109,Malcom Filipe Silva de Oliveira,217,Barcelona,14,"Left Center Midfield, Left Midfield, Left Wing, Right Wing"
+3501,Philippe Coutinho Correia,217,Barcelona,7,"Left Center Midfield, Left Midfield, Left Wing, Right Back, Right Center Midfield"
+5203,Sergio Busquets i Burgos,217,Barcelona,5,"Center Defensive Midfield, Left Center Back, Left Defensive Midfield, Right Center Midfield, Right Defensive Midfield"
+5211,Jordi Alba Ramos,217,Barcelona,18,"Left Back, Left Wing Back, Right Back"
+5213,Gerard Piqué Bernabéu,217,Barcelona,3,"Center Back, Right Center Back"
+5246,Luis Alberto Suárez Díaz,217,Barcelona,9,"Center Forward, Left Center Forward, Right Center Forward"
+5470,Ivan Rakitić,217,Barcelona,4,"Center Attacking Midfield, Center Defensive Midfield, Left Center Midfield, Left Defensive Midfield, Right Center Back, Right Center Midfield, Right Defensive Midfield"
+5477,Ousmane Dembélé,217,Barcelona,11,"Left Center Midfield, Left Midfield, Left Wing, Right Midfield, Right Wing, Right Wing Back"
+5492,Samuel Yves Umtiti,217,Barcelona,23,"Left Center Back, Left Wing"
+5503,Lionel Andrés Messi Cuccittini,217,Barcelona,10,"Center Attacking Midfield, Center Forward, Left Center Forward, Right Center Forward, Right Center Midfield, Right Wing"
 6374,Nélson Cabral Semedo,217,Barcelona,2,Right Back
-6379,Sergi Roberto Carnicer,217,Barcelona,20,"Right Midfield, Right Back"
-6826,Clément Lenglet,217,Barcelona,15,
-6998,Rafael Alcântara do Nascimento,217,Barcelona,12,
-8206,Arturo Erasmo Vidal Pardo,217,Barcelona,22,"Center Defensive Midfield, Right Center Midfield"
+6379,Sergi Roberto Carnicer,217,Barcelona,20,"Center Defensive Midfield, Left Back, Left Center Midfield, Right Back, Right Center Midfield, Right Midfield"
+6826,Clément Lenglet,217,Barcelona,15,"Center Attacking Midfield, Center Back, Center Defensive Midfield, Left Center Back"
+6998,Rafael Alcântara do Nascimento,217,Barcelona,12,"Left Center Midfield, Left Midfield, Right Center Midfield, Right Midfield"
+8206,Arturo Erasmo Vidal Pardo,217,Barcelona,22,"Center Defensive Midfield, Left Center Midfield, Left Defensive Midfield, Left Midfield, Left Wing, Right Center Midfield, Right Defensive Midfield, Right Midfield"
 8652,Jasper Cillessen,217,Barcelona,13,
-11392,Arthur Henrique Ramos de Oliveira Melo,217,Barcelona,8,"Left Wing, Left Center Midfield"
+11392,Arthur Henrique Ramos de Oliveira Melo,217,Barcelona,8,"Left Center Back, Left Center Midfield, Left Defensive Midfield, Left Wing, Right Center Midfield"
 20055,Marc-André ter Stegen,217,Barcelona,1,Goalkeeper
-6566,Borja González Tomás,206,Deportivo Alavés,18,"Left Midfield, Right Center Forward"
-6581,Jonathan Rodríguez Menéndez,206,Deportivo Alavés,23,Left Midfield
-6612,Rubén Duarte Sánchez,206,Deportivo Alavés,3,Left Back
-6613,Rubén Sobrino Pozuelo,206,Deportivo Alavés,7,"Center Forward, Left Center Forward"
-6615,Víctor Laguardia Cisneros,206,Deportivo Alavés,5,Right Center Back
-6617,Ibai Gómez Pérez,206,Deportivo Alavés,11,Right Midfield
-6618,Martín Aguirregabiria Padilla,206,Deportivo Alavés,21,Right Back
-6624,Jorge Franco Alviz,206,Deportivo Alavés,14,Left Center Forward
-6626,Mubarak Wakaso,206,Deportivo Alavés,22,"Right Center Midfield, Right Defensive Midfield"
-6629,Fernando Pacheco Flores,206,Deportivo Alavés,1,Goalkeeper
-6632,Manuel Alejandro García Sánchez,206,Deportivo Alavés,19,"Left Center Midfield, Left Defensive Midfield"
-6839,Daniel Alejandro Torres Rojas,206,Deportivo Alavés,16,Center Defensive Midfield
-6855,Guillermo Alfonso Maripán Loaysa,206,Deportivo Alavés,6,Left Center Back
-6923,Joaquín Navarro Jiménez,206,Deportivo Alavés,15,
-6935,Adrián Marín Gómez,206,Deportivo Alavés,17,"Center Defensive Midfield, Left Midfield"
-9748,Antonio Sivera Salvá,206,Deportivo Alavés,13,
-12190,Patrick Twumasi,206,Deportivo Alavés,24,
-50547,Antonio Perera Calderón,206,Deportivo Alavés,27,
+6616,Munir El Haddadi Mohamed,217,Barcelona,19,"Center Forward, Left Center Forward, Left Wing, Right Wing"
+35404,Jokin Ezkieta Mendiburu,217,Barcelona,31,
+6332,Thomas Vermaelen,217,Barcelona,24,"Left Back, Left Center Back"
+6609,Denis Suárez Fernández,217,Barcelona,6,"Left Center Midfield, Right Center Midfield, Right Wing Back"
+41407,Juan Brandariz Movilla,217,Barcelona,36,
+13599,Carles Aleña Castillo,217,Barcelona,26,"Center Defensive Midfield, Left Center Midfield, Right Center Midfield, Right Defensive Midfield"
+22197,Juan Miranda González,217,Barcelona,27,
+37237,Ignacio Peña Sotorres,217,Barcelona,30,
+6585,Jeison Fabián Murillo Cerón,217,Barcelona,17,
+8668,Kevin-Prince Boateng,217,Barcelona,19,
