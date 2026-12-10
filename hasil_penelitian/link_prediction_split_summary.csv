@@ -1,0 +1,4 @@
+split,total_pairs,positive_pairs,negative_pairs,positive_rate
+Testing,1224,500,724,0.4084967320261438
+Training,3366,1337,2029,0.3972073677956031
+Validation,1224,483,741,0.3946078431372549
