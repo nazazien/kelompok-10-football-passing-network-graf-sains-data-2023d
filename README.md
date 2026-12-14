@@ -1,93 +1,181 @@
-# Kelompok 10 - Football Passing Network - Graf Sains Data 2023D
+# FC Barcelona Passing Network Link Prediction
 
+Repository ini berisi implementasi proyek Ujian Akhir Semester (UAS) mata kuliah Graf Sains Data yang membahas analisis jaringan umpan (*passing network*) dan prediksi hubungan umpan (*link prediction*) pada tim FC Barcelona menggunakan pendekatan GraphSAGE dan Node2Vec.
 
+## 1. Deskripsi Proyek
 
-## Getting started
+Penelitian ini bertujuan menganalisis pola hubungan umpan antar pemain FC Barcelona serta membandingkan kinerja dua metode pembelajaran graf, yaitu GraphSAGE dan Node2Vec, dalam memprediksi hubungan passing.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Penelitian menggunakan data pertandingan FC Barcelona pada kompetisi La Liga musim 2018/2019. Sebanyak 20 pertandingan dipilih secara kronologis untuk membangun jaringan passing dan melakukan evaluasi prediksi berbasis waktu (*temporal link prediction*).
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 2. Metode Penelitian
 
-## Add your files
+Tahapan penelitian meliputi:
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+1. **Pengumpulan dan Pengolahan Data**  
+   Menggunakan data pertandingan, event, dan lineup pemain dari StatsBomb Open Data. Event passing diolah menjadi hubungan berarah dari pemain pengumpan (*passer*) menuju pemain penerima (*recipient*).
 
+2. **Exploratory Network Analysis (ENA)**  
+   Melakukan analisis karakteristik jaringan passing, termasuk jumlah node, edge, density, sparsity, degree, strength, betweenness centrality, dan PageRank.
+
+3. **Temporal Graph Construction**  
+   Membangun graf historis berdasarkan pertandingan sebelumnya dari pertandingan target untuk menghindari kebocoran informasi (*data leakage*).
+
+4. **Link Prediction**  
+   Membandingkan dua metode:
+   - **GraphSAGE:** menggunakan agregasi informasi dari tetangga node untuk menghasilkan representasi pemain dan memprediksi hubungan passing.
+   - **Node2Vec:** menggunakan random walk dan Skip-Gram untuk mempelajari representasi node dalam jaringan.
+
+5. **Evaluasi Model**  
+   Evaluasi dilakukan menggunakan ROC-AUC, Average Precision, Precision, Recall, dan F1-Score. Eksperimen menggunakan lima random seed untuk memperoleh rata-rata dan standar deviasi hasil pengujian.
+
+## 3. Dataset
+
+Sumber data: [StatsBomb Open Data](https://github.com/statsbomb/open-data)
+
+Dataset yang digunakan mencakup:
+- 20 pertandingan FC Barcelona pada La Liga 2018/2019.
+- Data event pertandingan.
+- Data lineup pemain.
+- Event successful pass sebagai dasar pembentukan hubungan passing.
+
+Hasil pengolahan data menghasilkan:
+- 28 global player nodes.
+- 12.665 successful passes.
+- 354 unique directed edges pada jaringan agregat.
+
+## 4. Struktur Repository
+
+```text
+kelompok-10-football-passing-network-graf-sains-data-2023d/
+│
+├── data/
+│   ├── events/                  # Data event pertandingan
+│   ├── lineups/                 # Data lineup pemain
+│   ├── matches/                 # Data pertandingan
+│   └── competitions.json        # Informasi kompetisi
+│
+├── hasil_analisis/
+│   ├── edges.csv                # Hubungan passing antar pemain
+│   ├── nodes.csv                # Informasi node pemain
+│   ├── passes_raw.csv           # Data passing hasil ekstraksi
+│   ├── match_summary.csv        # Ringkasan data pertandingan
+│   └── sample_*.csv             # Sampel data
+│
+├── hasil_penelitian/
+│   ├── candidate_pairs.csv
+│   ├── ena_centrality.csv
+│   ├── graphsage_best_seed_*.pt
+│   ├── graphsage_experiment_results.csv
+│   ├── graphsage_learning_rate_comparison.csv
+│   ├── graphsage_test_per_seed.csv
+│   ├── graphsage_test_summary.csv
+│   ├── node2vec_test_per_seed.csv
+│   ├── node2vec_test_summary.csv
+│   ├── graphsage_node2vec_comparison.csv
+│   ├── temporal_graph_summary.csv
+│   ├── temporal_node_features.csv
+│   ├── temporal_split_validation.csv
+│   └── ...                       # Hasil analisis dan visualisasi lainnya
+│
+├── kode percobaan/
+│   ├── analisis_dataset.ipynb
+│   ├── eda_graf.ipynb
+│   ├── passing_network.ipynb
+│   └── passing_network_fcbarcelona-comparever.ipynb
+│
+├── download_20matches.py
+├── export_20eventstatsbomb.py
+├── export_statsbomb.py
+├── selected_matches.json
+├── passing_network_fcbarcelona-fix.ipynb
+├── README.md
+│
+└── graphsage_test_per_seed.csv
+    graphsage_test_summary.csv
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/nazasulthoniyahwahdah/kelompok-10-football-passing-network-graf-sains-data-2023d.git
-git branch -M main
-git push -uf origin main
+
+## 5. Pembagian Data Temporal
+
+Data dibagi berdasarkan urutan kronologis pertandingan:
+
+| Pembagian | Jumlah Pertandingan | Target |
+|---|---:|---|
+| Training | 11 | Pertandingan ke-2 sampai ke-12 |
+| Validation | 4 | Pertandingan ke-13 sampai ke-16 |
+| Testing | 4 | Pertandingan ke-17 sampai ke-20 |
+
+Pertandingan pertama digunakan sebagai konteks historis awal. Graf untuk setiap pertandingan target hanya dibangun menggunakan pertandingan yang berlangsung sebelumnya.
+
+## 6. Hasil Penelitian
+
+Hasil evaluasi akhir menggunakan lima random seed menunjukkan bahwa GraphSAGE memperoleh nilai rata-rata lebih tinggi dibandingkan Node2Vec pada seluruh metrik pengujian.
+
+| Metric | GraphSAGE | Node2Vec |
+|---|---:|---:|
+| ROC-AUC | 0.8355 ± 0.0077 | 0.7894 ± 0.0142 |
+| Average Precision | 0.7264 ± 0.0114 | 0.6319 ± 0.0289 |
+| Precision | 0.6341 ± 0.0234 | 0.6316 ± 0.0093 |
+| Recall | 0.8924 ± 0.0481 | 0.8172 ± 0.0404 |
+| F1-Score | 0.7402 ± 0.0022 | 0.7122 ± 0.0172 |
+
+Berdasarkan hasil tersebut, GraphSAGE menunjukkan kinerja lebih baik dalam eksperimen link prediction passing network FC Barcelona dengan konfigurasi dan pembagian data yang digunakan.
+
+## 7. Cara Menjalankan
+
+1. Clone repository:
+
+```bash
+git clone https://github.com/USERNAME/kelompok-10-football-passing-network-graf-sains-data-2023d.git
 ```
 
-## Integrate with your tools
+2. Masuk ke direktori proyek:
 
-* [Set up project integrations](https://gitlab.com/nazasulthoniyahwahdah/kelompok-10-football-passing-network-graf-sains-data-2023d/-/settings/integrations)
+```bash
+cd kelompok-10-football-passing-network-graf-sains-data-2023d
+```
 
-## Collaborate with your team
+3. Siapkan lingkungan Python dan instal library yang dibutuhkan oleh notebook.
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+4. Pastikan folder `data/` tersedia dan berisi data pertandingan, event, serta lineup yang digunakan dalam penelitian.
 
-## Test and Deploy
+5. Buka notebook utama:
 
-Use the built-in continuous integration in GitLab.
+```text
+passing_network_fcbarcelona-fix.ipynb
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+6. Jalankan setiap sel notebook secara berurutan untuk melakukan pengolahan data, analisis jaringan, konstruksi graf temporal, pelatihan model, evaluasi, dan visualisasi.
 
-***
+**Catatan:** Proses pelatihan model dapat membutuhkan waktu bergantung pada spesifikasi perangkat yang digunakan.
 
-# Editing this README
+### File Hasil Penelitian
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Beberapa file hasil analisis dan evaluasi yang dapat dilihat lebih lanjut:
 
-## Suggestions for a good README
+- `ena_centrality.csv` – Hasil analisis centrality untuk melihat peran pemain dalam jaringan passing.
+- `top_10_passing_pairs.csv` – Sepuluh pasangan pemain dengan frekuensi passing tertinggi.
+- `heatmap_passing_network.png` – Visualisasi intensitas hubungan passing antar pemain.
+- `graphsage_node2vec_comparison.png` – Visualisasi perbandingan performa GraphSAGE dan Node2Vec.
+- `graphsage_test_summary.csv` dan `node2vec_test_summary.csv` – Ringkasan hasil evaluasi akhir masing-masing model.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 8. Teknologi yang Digunakan
 
-## Name
-Choose a self-explaining name for your project.
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- NetworkX
+- PyTorch
+- Jupyter Notebook
+- Scikit-learn
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+## 9. Tim Peneliti
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Kelompok 10 – Sains Data 2023D  
+Program Studi S1 Sains Data  
+Universitas Negeri Surabaya
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+**Sumber Data:** [StatsBomb Open Data](https://github.com/statsbomb/open-data)
