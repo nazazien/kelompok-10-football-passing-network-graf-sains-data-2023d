@@ -174,7 +174,7 @@ Beberapa file hasil analisis dan evaluasi yang dapat dilihat lebih lanjut:
 
 Kelompok 10 – Sains Data 2023D  
 Program Studi S1 Sains Data  
-Universitas Negeri Surabaya
+Universitas Negeri Surabaya 
 
 ---
 
